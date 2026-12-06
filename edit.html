@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Edit Expense</h1>
+
+    <form method="POST">
+
+        <input type="text" name="title"
+        value="{{ expense[1] }}" required>
+
+        <input type="date" name="date"
+        value="{{ expense[4] }}" required>
+
+        <input type="number" name="amount"
+        value="{{ expense[2] }}"
+        min="0.01" step="0.01" required>
+
+        <select name="category" required>
+            <option value="Food" {% if expense[3] == 'Food' %}selected{% endif %}>Food</option>
+            <option value="Travel" {% if expense[3] == 'Travel' %}selected{% endif %}>Travel</option>
+            <option value="Shopping" {% if expense[3] == 'Shopping' %}selected{% endif %}>Shopping</option>
+            <option value="Other" {% if expense[3] == 'Other' %}selected{% endif %}>Other</option>
+        </select>
+
+        <button type="submit">Update Expense</button>
+
+    </form>
+
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
