@@ -29,4 +29,4 @@ How to Run
 
 Developer
 
-Twinkle Dhale
+Trinkal Dhale
